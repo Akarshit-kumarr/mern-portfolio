@@ -1,0 +1,3 @@
+/* Global styles entry point — imports main index.css */
+/* This file exists for compatibility with style-import patterns */
+@import '../index.css';

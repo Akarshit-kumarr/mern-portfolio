@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "comment": "Deploy frontend from /client folder. Set Root Directory to 'client' in Vercel dashboard.",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

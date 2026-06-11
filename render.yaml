@@ -1,0 +1,27 @@
+# ============================================================
+# Render Deployment Configuration
+# https://render.com/docs/yaml-spec
+# ============================================================
+services:
+  - type: web
+    name: akarshit-portfolio-api
+    env: node
+    region: oregon
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false          # Set manually in Render dashboard
+      - key: FRONTEND_URL
+        sync: false          # Set to your Vercel URL e.g. https://akarshit-kumar.vercel.app
+      - key: EMAIL_USER
+        sync: false          # Optional — Gmail for contact notifications
+      - key: EMAIL_PASS
+        sync: false          # Optional — Gmail app password
